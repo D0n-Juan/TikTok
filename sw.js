@@ -1,6 +1,6 @@
 const prefix='personal-feed:'+self.registration.scope+':';
-const cacheName=prefix+"2026-12-14T19-10-05-551Z-941bf8";
-const shell=["./","./assets/index-Bt_oiS85.js","./assets/index-DamB3CVk.css","./feed.json","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./THIRD-PARTY-NOTICES.txt"].map(url=>new URL(url,self.registration.scope).href);
+const cacheName=prefix+"2026-12-14T19-31-38-082Z-3a7e2f";
+const shell=["./","./assets/index-DamB3CVk.css","./assets/index-DLFQu_K3.js","./feed.json","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./THIRD-PARTY-NOTICES.txt"].map(url=>new URL(url,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(prefix)&&key!==cacheName).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||!shell.includes(event.request.url))return;
